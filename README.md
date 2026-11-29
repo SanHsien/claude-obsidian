@@ -395,3 +395,7 @@ Built by **[Agrici Daniel](https://agricidaniel.com/about)**, AI Workflow Archit
 ## Multi-agent pipeline
 
 This repo is part of the [agent-relay](https://github.com/SanHsien/agent-relay) multi-agent dispatch and verification pipeline (role: Obsidian handoff-sheet sync). Integration with agent-relay is planned (Phase 2). The protocol spec and the index of all related repos live in agent-relay.
+
+---
+
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/SanHsien)
