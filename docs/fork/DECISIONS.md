@@ -343,3 +343,24 @@ page-type 詞彙、issue #183/#184）都已含在 v3.0.x 內，一併落地，�
 
 **還原**：移除標有 `Fork patch (docs/fork/DECISIONS.md 2026-11-24, Actions usage)` 的篩選。
 **重審條件**：重新啟用後用 `gh run list` 量一次，若仍被限制再降頻或縮小 push 範圍。
+
+## 2026-12-25：整批併入上游 v3.1.1（`2e54556..fa71569` 17 筆、PR #221–#241、issue #220–#229）
+
+**採用**：v3.1.0 與 v3.1.1 全部產品改動。內容是交易與鎖的穩定性、路徑限制、`SessionStart` 不再讓不受信任的
+repo 繞過指定 vault、清除不可見控制字元、`hot.md` 不再於開場自動讀取、lint 長行效能，以及 Windows 可攜測試擴充。
+全 diff 掃過下載執行指令、`eval` 與新外連網址：命中皆為文件連結、本機位址或測試樣本。
+
+**合併時保留的 fork 差異**：
+- `codeql.yml`、`CHANGELOG.md` 的 fork 內容保留；`codeql.yml` 釘選升到 4.39.7。
+- `GEMINI.md` 維持刪除，`config/product-contract.json` 移除兩處對它的引用，否則合約檢查會報缺檔。
+- `RELEASE_MANIFEST.json`／`SHA256SUMS` 隨上游移除（上游改為只在發版時產生），`FORK.md` 對應說明一併刪除，
+  2026-11-20 的 F-5 裁決不再適用。
+
+**使用者影響**：BM25 索引格式由 2 升到 3，既有 vault 要執行一次
+`python scripts/bm25-index.py --vault <VAULT> build` 重建索引。
+
+**延後**：上游未合併的 PR #224–#228、#230–#235、#238–#241，等上游合併後經 commit 軸採用；只看標題與改動範圍，
+未逐筆讀 diff。#239、#240 是 4.0.0 大改版（276 檔與 88 檔）。#230（舊主控台輸出 UTF-8）與 Windows 有關，
+若本 fork 實際遇到亂碼可提前移植。issue #220、#223、#229 分別對應 #224、無需求、土耳其文斷詞，不處理。
+
+**水位**：commit → `fa71569`、PR 219 → 241（`pr#219` 已由上游合併，移出 `monitored`）、issue 217 → 229。
