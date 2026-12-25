@@ -63,3 +63,8 @@ Open issue 值得記但不提前移植：
 以 `git merge-recursive ad67087 -- HEAD upstream/main` 整批併入上游產品樹（含先前 pending 的
 bin/→scripts/ 搬遷、lint `--exclude` 等）；未採項目（PR #210、#202、#205 等）與觸發條件見
 `docs/fork/DECISIONS.md` 同日條目。
+
+## 2026-12-25：審查至 v3.1.1
+
+水位推進到 `fa71569`（v3.1.1，`reviewed_through`）、PR #241、issue #229。採用內容與延後項目見
+[`DECISIONS.md`](DECISIONS.md) 2026-12-25 段。
