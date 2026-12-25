@@ -368,3 +368,7 @@ repo 繞過指定 vault、清除不可見控制字元、`hot.md` 不再於開場
 ## 2026-12-25：移除 `test.yml` 的 macOS 測試
 
 本 fork 只維護 Windows。GitHub 的 macOS 執行器常常排不到，工作等滿 15 分鐘就失敗，讓沒有問題的提交變紅。Ubuntu 測試與 Windows 測試保留。同步上游時不要把 macOS 帶回來。
+
+## 2026-12-26：PR #242（Claude-Mem 跨對話記憶橋接）不採用
+
+未合併的選用功能，把 vault 與第三方工具 `claude-mem` 接在一起。本 fork 沒有這個需求，也不增加會讀寫對話記憶的外部元件。上游合併後由 commit 審查接手。

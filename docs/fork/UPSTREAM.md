@@ -68,3 +68,7 @@ bin/→scripts/ 搬遷、lint `--exclude` 等）；未採項目（PR #210、#202
 
 水位推進到 `fa71569`（v3.1.1，`reviewed_through`）、PR #241、issue #229。採用內容與延後項目見
 [`DECISIONS.md`](DECISIONS.md) 2026-12-25 段。
+
+## 2026-12-26：PR #242
+
+水位推進到 PR #242；commit `fa71569` 與 issue #229 不變。結論見 [`DECISIONS.md`](DECISIONS.md) 2026-12-26 段。
