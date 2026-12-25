@@ -364,3 +364,7 @@ repo 繞過指定 vault、清除不可見控制字元、`hot.md` 不再於開場
 若本 fork 實際遇到亂碼可提前移植。issue #220、#223、#229 分別對應 #224、無需求、土耳其文斷詞，不處理。
 
 **水位**：commit → `fa71569`、PR 219 → 241（`pr#219` 已由上游合併，移出 `monitored`）、issue 217 → 229。
+
+## 2026-12-25：移除 `test.yml` 的 macOS 測試
+
+本 fork 只維護 Windows。GitHub 的 macOS 執行器常常排不到，工作等滿 15 分鐘就失敗，讓沒有問題的提交變紅。Ubuntu 測試與 Windows 測試保留。同步上游時不要把 macOS 帶回來。
