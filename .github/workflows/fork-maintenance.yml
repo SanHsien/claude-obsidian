@@ -40,7 +40,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        os: [windows-latest]
     env:
       PYTHONUTF8: "1"
       PYTHONIOENCODING: utf-8
@@ -67,18 +67,3 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: pwsh -NoProfile -File tools/dev_check.ps1
-
-      - name: Canonical fork gate
-        if: runner.os != 'Windows'
-        run: |
-          python -m compileall -q tools
-          python -m ruff check --select E9,F --target-version py311 tools
-          python -m pytest tools -q
-          python tools/check_links.py
-          python tests/test_package_validation.py
-          python tests/test_knowledge_contracts.py
-          python tests/test_contracts.py
-          python tests/test_ollama.py
-          python tests/test_windows_compat.py
-          python scripts/claude-obsidian.py package validate
-          python scripts/claude-obsidian.py contracts --check-only

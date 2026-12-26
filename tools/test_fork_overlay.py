@@ -187,7 +187,8 @@ def test_product_ci_is_not_gated_to_upstream_only() -> None:
     workflow = (ROOT / ".github" / "workflows" / "test.yml").read_text(encoding="utf-8")
 
     assert "windows-smoke" in workflow
-    assert "make test" in workflow
+    assert "windows-latest" in workflow
+    assert not re.search(r"(?m)^\s*run: make test", workflow)  # POSIX-only suite, not run by this fork
     assert f"github.repository == '{UPSTREAM_REPO}'" not in workflow
 
 
@@ -235,9 +236,11 @@ def test_tool_config_matches_ci_flags() -> None:
         encoding="utf-8"
     )
     assert 'target-version = "py311"' in pyproject
-    assert "--target-version py311" in ci
+    gate = (ROOT / "tools" / "dev_check.ps1").read_text(encoding="utf-8")
+    assert "tools/dev_check.ps1" in ci
+    assert "py311" in gate
     assert 'select = ["E9", "F"]' in pyproject
-    assert "--select E9,F" in ci
+    assert "E9,F" in gate
     assert 'testpaths = ["tools"]' in pyproject
     assert not re.search(r"^\[project\]", pyproject, re.M)
     assert not re.search(r"^\[build-system\]", pyproject, re.M)

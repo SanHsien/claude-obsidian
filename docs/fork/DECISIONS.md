@@ -372,3 +372,9 @@ repo 繞過指定 vault、清除不可見控制字元、`hot.md` 不再於開場
 ## 2026-12-26：PR #242（Claude-Mem 跨對話記憶橋接）不採用
 
 未合併的選用功能，把 vault 與第三方工具 `claude-mem` 接在一起。本 fork 沒有這個需求，也不增加會讀寫對話記憶的外部元件。上游合併後由 commit 審查接手。
+
+## 2026-12-26：CI 只在 Windows 跑
+
+維護者只使用 Windows（2026-12-22 決定不維護 macOS 與 Linux）。`test.yml` 的 `make test` 矩陣與 fork gate 的 Ubuntu 那一份已移除，保留 Windows 可攜測試與發行包重現檢查。代價：只支援 POSIX 的部分（dirfd 限制、fcntl、符號連結、bash 腳本）不再自動驗證；改到那些檔案時要自己在 WSL 跑 `make test`。同步上游時不要帶回來。
+
+**重審條件**：要在 Linux 或 macOS 上實際使用時。

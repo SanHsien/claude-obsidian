@@ -12,7 +12,7 @@ Claude Code / Cursor / Codex / Gemini / 其他 Agent Skills 宿主
         │
         ├─ python scripts/claude-obsidian.py   可攜核心（標準庫）
         ├─ make test                             完整 hermetic 套件（POSIX）
-        └─ 上游 .github/workflows/test.yml       Linux / macOS 全測 + Windows smoke
+        └─ 上游 .github/workflows/test.yml       本 fork 只跑 Windows 可攜測試
 ```
 
 根目錄 `FORK.md`、`tools/`、`docs/fork/` 是本 fork 的開發與治理骨架。`skills/`、`claude_obsidian/`、`hooks/`、`scripts/` 以上游為準。
@@ -51,7 +51,7 @@ pwsh -NoProfile -File tools\dev_check.ps1
 make test
 ```
 
-上游 `test.yml` 仍會在本 fork 的 `main` 上跑。不要把那條 workflow 加上官方-repo-only guard。
+CI 不跑這一套（2026-12-26 起只測 Windows）。上游 `test.yml` 的 Windows 部分仍會在本 fork 的 `main` 上跑。不要把那條 workflow 加上官方-repo-only guard。
 
 `.gitattributes` 是產品契約：`* -text`。不要改成 `text=auto eol=lf`，否則 frontmatter 與 content hash 會漂。
 
